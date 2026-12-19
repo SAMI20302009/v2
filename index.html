@@ -1,0 +1,1817 @@
+# تلفاز لمّة | ألعاب الشاشة الكبيرة
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تلفاز لمّة | ألعاب الشاشة الكبيرة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #070b19;
+            --bg-panel: #111827;
+            --bg-card: #1f2937;
+            --team-a: #3b82f6;
+            --team-b: #10B981;
+            --gold: #f59e0b;
+            --emerald: #10b981;
+            --red: #ef4444;
+            --purple: #8b5cf6;
+            --text-light: #f9fafb;
+            --text-dim: #9ca3af;
+            --radius: 20px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+
+        body {
+            background: radial-gradient(circle at top, #17203d 0%, var(--bg-dark) 75%);
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: rgba(17, 24, 39, 0.92);
+            backdrop-filter: blur(10px);
+            padding: 0.9rem 3%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.6rem;
+            font-weight: 900;
+            cursor: pointer;
+            color: #fff;
+        }
+
+        .brand span.tv-badge {
+            background: linear-gradient(135deg, var(--purple), var(--team-b));
+            padding: 0.2rem 0.7rem;
+            border-radius: 10px;
+            font-size: 0.9rem;
+        }
+
+        .tv-scoreboard {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--bg-dark);
+            padding: 0.45rem 1rem;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            flex-wrap: wrap;
+        }
+
+        .team-pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.1rem;
+            font-weight: 800;
+        }
+
+        .team-pill.a { color: #60a5fa; }
+        .team-pill.b { color: #10B981; }
+
+        .team-name-edit {
+            cursor: pointer;
+            border-bottom: 1px dashed rgba(255,255,255,0.3);
+            padding: 0 4px;
+        }
+        .team-name-edit:hover { opacity: 0.85; }
+
+        .score-ctrl {
+            background: rgba(255, 255, 255, 0.12);
+            border: none;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            font-weight: 900;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .score-ctrl:hover { background: rgba(255, 255, 255, 0.28); }
+
+        .header-actions { display: flex; gap: 8px; align-items: center; }
+
+        .icon-btn {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: white;
+            padding: 0.45rem 0.9rem;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .icon-btn:hover { background: var(--purple); }
+
+        .home-btn {
+            background: var(--bg-card);
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 14px;
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: none;
+            transition: 0.2s;
+        }
+        .home-btn:hover { background: var(--purple); border-color: var(--purple); }
+
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 4%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .tv-hero { text-align: center; margin-bottom: 2rem; }
+        .tv-hero h1 {
+            font-size: 2.6rem;
+            font-weight: 900;
+            margin-bottom: 0.4rem;
+            background: linear-gradient(to left, #fff, #c4b5fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .tv-hero p { font-size: 1.2rem; color: var(--text-dim); }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.4rem;
+        }
+
+        .tv-card {
+            background: linear-gradient(145deg, var(--bg-panel), var(--bg-card));
+            border: 2px solid rgba(255, 255, 255, 0.07);
+            border-radius: var(--radius);
+            padding: 1.6rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .tv-card:hover {
+            transform: translateY(-6px) scale(1.02);
+            border-color: var(--gold);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        }
+        .tv-card-icon { font-size: 3.6rem; margin-bottom: 0.6rem; }
+        .tv-card-title { font-size: 1.4rem; font-weight: 900; margin-bottom: 0.4rem; color: #fff; }
+        .tv-card-desc { font-size: 0.98rem; color: var(--text-dim); line-height: 1.5; margin-bottom: 1rem; }
+        .tv-tag {
+            display: inline-block;
+            background: rgba(245, 158, 11, 0.15);
+            color: #fbbf24;
+            padding: 0.25rem 0.85rem;
+            border-radius: 50px;
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        .game-stage {
+            display: none;
+            background: var(--bg-panel);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 28px;
+            padding: 2.2rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            text-align: center;
+            animation: popIn 0.25s ease;
+        }
+        @keyframes popIn { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
+
+        .stage-header { margin-bottom: 1.8rem; }
+        .stage-header h2 { font-size: 2.2rem; font-weight: 900; color: var(--gold); margin-bottom: 0.3rem; }
+        .stage-header p { font-size: 1.15rem; color: var(--text-dim); }
+
+        .btn {
+            padding: 0.85rem 1.8rem;
+            border: none;
+            border-radius: 16px;
+            font-size: 1.15rem;
+            font-weight: 800;
+            cursor: pointer;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: transform 0.15s;
+        }
+        .btn:active { transform: scale(0.96); }
+        .btn-purple { background: var(--purple); }
+        .btn-gold { background: var(--gold); color: #070b19; }
+        .btn-emerald { background: var(--emerald); }
+        .btn-red { background: var(--red); }
+        .btn-blue { background: var(--team-a); }
+        .btn-pink { background: var(--team-b); }
+        .btn-dark { background: var(--bg-card); border: 1px solid rgba(255,255,255,0.15); }
+
+        .award-bar {
+            margin-top: 1.8rem;
+            padding-top: 1.4rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* 1. Feud */
+        .feud-question { font-size: 1.9rem; font-weight: 900; background: var(--bg-dark); padding: 1.4rem; border-radius: 18px; margin-bottom: 1.4rem; border: 2px solid var(--purple); }
+        .feud-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; max-width: 900px; margin: 0 auto 1.2rem; }
+        .feud-slot { background: linear-gradient(135deg, #1e3a8a, #1d4ed8); border: 3px solid #60a5fa; border-radius: 14px; height: 70px; display: flex; align-items: center; justify-content: space-between; padding: 0 1.4rem; font-size: 1.35rem; font-weight: 900; cursor: pointer; }
+        .feud-slot.revealed { background: linear-gradient(135deg, #065f46, #10b981); border-color: #6ee7b7; }
+        .feud-num { background: rgba(0, 0, 0, 0.35); width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .strikes-box { font-size: 2.3rem; letter-spacing: 10px; margin: 0.8rem 0; min-height: 48px; }
+
+        /* 2. Trivia */
+        .buzzer-question { font-size: 2rem; font-weight: 900; background: var(--bg-dark); padding: 1.8rem; border-radius: 20px; margin-bottom: 1.4rem; }
+        .buzzer-options { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 900px; margin: 0 auto; }
+        .b-opt { background: var(--bg-card); border: 2px solid rgba(255,255,255,0.1); padding: 1.2rem; border-radius: 16px; font-size: 1.35rem; font-weight: 800; color: white; cursor: pointer; }
+        .b-opt:hover { border-color: var(--gold); }
+        .b-opt.correct { background: var(--emerald); border-color: #a7f3d0; }
+        .b-opt.wrong { background: var(--red); }
+
+        /* 3. Emoji */
+        .giant-emoji { font-size: 5.5rem; margin: 1.2rem 0; letter-spacing: 10px; }
+        .reveal-banner { font-size: 2.1rem; font-weight: 900; color: var(--emerald); min-height: 50px; margin-bottom: 1.2rem; }
+
+        /* 4. Wheel */
+        .tv-wheel-row { display: flex; justify-content: center; align-items: center; gap: 35px; flex-wrap: wrap; margin: 1.4rem 0; }
+        .giant-letter { width: 160px; height: 160px; border-radius: 50%; background: linear-gradient(135deg, var(--purple), var(--team-b)); display: flex; align-items: center; justify-content: center; font-size: 5rem; font-weight: 900; box-shadow: 0 0 35px rgba(16, 185, 129, 0.5); }
+        .giant-timer { font-size: 4.5rem; font-weight: 900; color: var(--gold); background: var(--bg-dark); padding: 1.3rem 2.2rem; border-radius: 24px; border: 3px solid var(--gold); font-variant-numeric: tabular-nums; }
+
+        /* 5. Proverb */
+        .proverb-box { font-size: 2.2rem; font-weight: 900; background: var(--bg-dark); padding: 2.2rem; border-radius: 20px; margin: 1.2rem auto; max-width: 900px; line-height: 1.6; }
+
+        /* 6. Memory */
+        .tv-mem-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 600px; margin: 0 auto 1.4rem; }
+        .tv-mem-tile { aspect-ratio: 1.2; background: linear-gradient(135deg, #1e293b, #334155); border: 3px solid rgba(255,255,255,0.15); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 2.3rem; font-weight: 900; cursor: pointer; }
+        .tv-mem-tile.open, .tv-mem-tile.done { background: var(--bg-dark); border-color: var(--gold); font-size: 3rem; }
+        .tv-mem-tile.done { border-color: var(--emerald); opacity: 0.7; }
+
+        /* 7. WYR */
+        .wyr-tv-split { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 18px; margin: 1.8rem 0; }
+        .wyr-panel { padding: 2.2rem 1.4rem; border-radius: 22px; font-size: 1.6rem; font-weight: 900; min-height: 165px; display: flex; align-items: center; justify-content: center; }
+
+        /* 8. Stroop */
+        .stroop-word { font-size: 5rem; font-weight: 900; background: #ffffff; padding: 1.8rem 3.5rem; border-radius: 24px; display: inline-block; margin: 1.2rem 0; }
+
+        /* 9. Math */
+        .math-tv-display { font-size: 3.8rem; font-weight: 900; color: #38bdf8; background: var(--bg-dark); padding: 1.8rem; border-radius: 22px; max-width: 700px; margin: 1.2rem auto; }
+
+        /* 10. Penalty */
+        .wheel-display-tv { font-size: 2rem; font-weight: 900; background: linear-gradient(135deg, #311042, #1e1b4b); border: 3px solid var(--team-b); padding: 2.5rem 1.8rem; border-radius: 24px; max-width: 800px; margin: 1.2rem auto; min-height: 150px; display: flex; align-items: center; justify-content: center; }
+
+        /* 11. Huroof */
+        .huroof-layout { display: flex; flex-direction: column; align-items: center; gap: 1.2rem; }
+        .huroof-board-wrap {
+            background: linear-gradient(145deg, #0b132b, #16213e);
+            padding: 20px 32px;
+            border-radius: 26px;
+            border-top: 8px solid var(--team-a);
+            border-bottom: 8px solid var(--team-a);
+            border-left: 8px solid var(--team-b);
+            border-right: 8px solid var(--team-b);
+            max-width: 100%;
+            overflow-x: auto;
+        }
+        .huroof-hex-board { display: flex; flex-direction: column; align-items: center; padding: 8px 0; }
+        .hex-row { display: flex; justify-content: center; gap: 8px; margin-top: -17px; }
+        .hex-row:first-child { margin-top: 0; }
+        .hex-row.offset { transform: translateX(-42px); }
+        .hex-cell {
+            width: 76px;
+            height: 86px;
+            background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+            color: #0f172a;
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            font-weight: 900;
+            cursor: pointer;
+            transition: 0.2s;
+            user-select: none;
+        }
+        .hex-cell:hover { transform: scale(1.07); z-index: 5; }
+        .hex-cell.active-letter { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #070b19; transform: scale(1.1); z-index: 6; }
+        .hex-cell.team-a { background: linear-gradient(135deg, #2563eb, #3b82f6); color: #fff; }
+        .hex-cell.team-b { background: linear-gradient(135deg, #059669, #10B981); color: #fff; }
+
+        .huroof-question-panel { background: var(--bg-dark); border: 2px solid var(--gold); border-radius: 20px; padding: 1.3rem 1.8rem; width: 100%; max-width: 850px; }
+        .huroof-letter-badge { display: inline-block; background: var(--gold); color: #070b19; padding: 0.2rem 1rem; border-radius: 50px; font-size: 1.15rem; font-weight: 900; margin-bottom: 0.6rem; }
+        .huroof-q-text { font-size: 1.7rem; font-weight: 900; color: #fff; margin-bottom: 0.5rem; }
+        .huroof-a-text { font-size: 1.5rem; font-weight: 800; color: var(--emerald); min-height: 32px; }
+        .huroof-win-banner { font-size: 1.6rem; font-weight: 900; color: #fbbf24; min-height: 36px; }
+
+        /* 12-15 New Games Styling */
+        .secret-word-box {
+            font-size: 3.2rem;
+            font-weight: 900;
+            background: var(--bg-dark);
+            border: 3px dashed var(--gold);
+            padding: 2rem;
+            border-radius: 24px;
+            max-width: 750px;
+            margin: 1.2rem auto;
+            color: #fff;
+        }
+
+        .clues-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 800px;
+            margin: 1.2rem auto;
+        }
+        .clue-item {
+            background: var(--bg-dark);
+            border-right: 6px solid var(--purple);
+            padding: 1.1rem 1.5rem;
+            border-radius: 14px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-align: right;
+        }
+
+        /* Modal Overlay */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            padding: 20px;
+        }
+        .modal-box {
+            background: var(--bg-panel);
+            border: 3px solid var(--gold);
+            border-radius: 28px;
+            padding: 2.5rem;
+            max-width: 550px;
+            width: 100%;
+            text-align: center;
+            animation: popIn 0.3s ease;
+        }
+        .modal-box h2 { font-size: 2.4rem; color: var(--gold); margin-bottom: 1rem; }
+        .modal-box p { font-size: 1.4rem; margin-bottom: 1.5rem; line-height: 1.6; }
+
+        @media (max-width: 768px) {
+            .tv-hero h1 { font-size: 1.9rem; }
+            .buzzer-options, .wyr-tv-split { grid-template-columns: 1fr; }
+            .giant-emoji { font-size: 4rem; }
+            .stroop-word { font-size: 3.2rem; padding: 1.2rem 1.8rem; }
+            .hex-cell { width: 52px; height: 60px; font-size: 1.45rem; }
+            .hex-row { margin-top: -12px; gap: 5px; }
+            .hex-row.offset { transform: translateX(-28px); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand" onclick="goHome()">
+            <span>📺</span> تلفاز لمّة <span class="tv-badge">وضع الشاشة الكبيرة</span>
+        </div>
+
+        <div class="tv-scoreboard">
+            <div class="team-pill a">
+                <span id="teamAName" class="team-name-edit" title="اضغط لتعديل الاسم" onclick="renameTeam('a')">الفريق الأزرق</span>:
+                <button class="score-ctrl" onclick="changeGlobalScore('a', -1)">-</button>
+                <span id="globalScoreA" style="font-size: 1.4rem; min-width: 28px; text-align: center;">0</span>
+                <button class="score-ctrl" onclick="changeGlobalScore('a', 1)">+</button>
+            </div>
+            <div style="color: rgba(255,255,255,0.2);">|</div>
+            <div class="team-pill b">
+                <span id="teamBName" class="team-name-edit" title="اضغط لتعديل الاسم" onclick="renameTeam('b')">الفريق الأخضر</span>:
+                <button class="score-ctrl" onclick="changeGlobalScore('b', -1)">-</button>
+                <span id="globalScoreB" style="font-size: 1.4rem; min-width: 28px; text-align: center;">0</span>
+                <button class="score-ctrl" onclick="changeGlobalScore('b', 1)">+</button>
+            </div>
+        </div>
+
+        <div class="header-actions">
+            <button class="icon-btn" id="soundToggleBtn" onclick="toggleSound()">🔊 الصوت</button>
+            <button class="icon-btn" onclick="resetScores()">🔄 تصفير</button>
+            <button class="icon-btn" style="background: var(--gold); color: #070b19;" onclick="showWinnerModal()">🏆 التتويج</button>
+            <button id="homeBtn" class="home-btn" onclick="goHome()">🏠 الألعاب</button>
+        </div>
+    </header>
+
+    <main>
+        <section id="tvHub">
+            <div class="tv-hero">
+                <h1>ألعاب جماعية لشاشة التلفزيون</h1>
+                <p>15 لعبة تفاعلية ومؤثرات صوتية — اضغط على اسم أي فريق بالأعلى لتعديله!</p>
+            </div>
+
+            <div class="games-grid">
+                <div class="tv-card" onclick="launchGame('huroofGame')">
+                    <div>
+                        <div class="tv-card-icon">🐝</div>
+                        <h3 class="tv-card-title">مسابقة «حروف» التلفزيونية</h3>
+                        <p class="tv-card-desc">الخلايا السداسية الشهيرة مع كشف المسار الفائز تلقائياً ومئات الأسئلة!</p>
+                    </div>
+                    <div><span class="tv-tag">فريقين • استراتيجية وذكاء</span></div>
+                </div>
+
+                <div class="tv-card" onclick="launchGame('feudGame')">
+                    <div>
+                        <div class="tv-card-icon">🏆</div>
+                        <h3 class="tv-card-title">سين جيم التلفزيون</h3>
+                        <p class="tv-card-desc">خمنوا أكثر 6 إجابات شيوعاً للسؤال الظاهر على الشاشة واكشفوا اللوحة!</p>
+                    </div>
+                    <div><span class="tv-tag">فريقين • تفاعل جماعي</span></div>
+                </div>
+
+                <div class="tv-card" onclick="launchGame('salfaGame')">
+                    <div>
+                        <div class="tv-card-icon">🕵️</div>
+                        <h3 class="tv-card-title">برا السالفة (شاشة)</h3>
+                        <p class="tv-card-desc">لاعب يغمض عينيه وتظهر الكلمة للبقية؛ صفوا الكلمة دون كشفها!</p>
+                    </div>
+                    <div><span class="tv-tag">الجميع • تمويه وذكاء</span></div>
+                </div>
+
+                <div class="tv-card" onclick="launchGame('charadesGame')">
+                    <div>
+                        <div class="tv-card-icon">🎭</div>
+                        <h3 class="tv-card-title">بدون كلام (تمثيل صامت)</h3>
+                        <p class="tv-card-desc">ممثل من الفريق يشاهد الوظيفة أو الأكلة أو الهواية ويمثلها بالإشارة!</p>
+                    </div>
+                    <div><span class="tv-tag">فريقين • تمثيل وحركة</span></div>
+                </div>
+
+                <div class="tv-card" onclick="launchGame('auctionGame')">
+                    <div>
+                        <div class="tv-card-icon">🔨</div>
+                        <h3 class="tv-card-title">لعبة المزاد</h3>
+                        <p class="tv-card-desc">زايدوا على عدد الأكلات أو الوظائف أو الهوايات التي تذكرونها في 30 ثانية!</p>
+                    </div>
+                    <div><span class="tv-tag">فريقين • تحدي ومجازفة</span></div>
+                </div>
+
+                <div class="tv-card" onclick="launchGame('whoAmIGame')">
+                    <div>
+                        <div class="tv-card-icon">❓</div>
+                        <h3 class="tv-card-title">من أنا؟ (3 تلميحات)</h3>
+                        <p class="tv-card-desc">اكشف التلميحات من الأصعب للأسهل واكتشف الشخصية أو المهنة قبل المنافس!</p>
+                    </div>
+                    <div><span class="tv-tag">فريقين • سرعة استنتاج</span></div>
+                </div>
+
+                <div class="tv-card" onclick="launchGame('triviaGame')">
+                    <div>
+                        <div class="tv-card-icon">🔔</div>
+                        <h3 class="tv-card-title">تحدي المعلومات العام</h3>
+                        <p class="tv-card-desc">أسئلة ثقافية منوعة بخيارات واضحة على الشاشة وأسرع فريق يكسب!</p>
+                    </div>
+                    <div><span class="tv-tag">فريقين • سرعة وذكاء</span></div>
+                </div>
+
+                <div class="tv-card" onclick="launchGame('emojiGame')">
+                    <div>
+                        <div class="tv-card-icon">🎬</div>
+                        <h3 class="tv-card-title">سينما الإيموجي</h3>
+                        <p class="tv-card-desc">رموز تعبيرية عملاقة تعبر عن فيلم أو أكلة أو دولة، من يكتشفها أولاً؟</p>
+                    </div>
+                    <div><span class="tv-tag">الجميع • تخمين بصري</span></div>
+                </div>
+
+                <div class="tv-card" onclick="launchGame('wheelLetterGame')">
+                    <div>
+                        <div class="tv-card-icon">🎡</div>
+                        <h3 class="tv-card-title">عجلة الحروف (أتوبيس)</h3>
+                        <p class="tv-card-desc">حرف عشوائي عملاق مع مؤقت 60 ثانية لتنافس الجميع بالورقة والقلم!</p>
+                    </div>
+                    <div><span class="tv-tag">الجميع • سرعة كتابة</span></div>
+                </div>
+
+                <div class="tv-card" onclick="launchGame('proverbGame')">
+                    <div>
+                        <div class="tv-card-icon">📜</div>
+                        <h3 class="tv-card-title">أكمل المثل والعبارة</h3>
+                        <p class="tv-card-desc">أمثال عربية وحكم مشهورة بكلمات ناقصة على الشاشة!</p>
+                    </div>
+                    <div><span class="tv-tag">فريقين • ثقافة شعبية</span></div>
+                </div>
+
+                <div class="tv-card" onclick="launchGame('tvMemoryGame')">
+                    <div>
+                        <div class="tv-card-icon">🔢</div>
+                        <h3 class="tv-card-title">ذاكرة المربعات المرقمة</h3>
+                        <p class="tv-card-desc">16 مربعاً مرقماً؛ كل فريق ينادي برقمين بصوت عالٍ لكشف المتشابه!</p>
+                    </div>
+                    <div><span class="tv-tag">فريقين • تركيز عالٍ</span></div>
+                </div>
+
+                <div class="tv-card" onclick="launchGame('stroopGame')">
+                    <div>
+                        <div class="tv-card-icon">🎨</div>
+                        <h3 class="tv-card-title">خدعة الألوان</h3>
+                        <p class="tv-card-desc">انطق "لون الخط" المكتوبة به الكلمة وليس الكلمة نفسها!</p>
+                    </div>
+                    <div><span class="tv-tag">تحدي التركيز والضحك</span></div>
+                </div>
+
+                <div class="tv-card" onclick="launchGame('mathTvGame')">
+                    <div>
+                        <div class="tv-card-icon">➕</div>
+                        <h3 class="tv-card-title">سباق الحساب الذهني</h3>
+                        <p class="tv-card-desc">عمليات حسابية متنوعة وأسرع شخص ينطق الناتج الصحيح يربح!</p>
+                    </div>
+                    <div><span class="tv-tag">الجميع • سرعة بديهة</span></div>
+                </div>
+
+                <div class="tv-card" onclick="launchGame('wyrTvGame')">
+                    <div>
+                        <div class="tv-card-icon">⚖️</div>
+                        <h3 class="tv-card-title">لو خيروك (نقاش الجلسة)</h3>
+                        <p class="tv-card-desc">خيارات محيرة لفتح نقاش وتصويت ممتع بين الحاضرين!</p>
+                    </div>
+                    <div><span class="tv-tag">نقاش وتصويت</span></div>
+                </div>
+
+                <div class="tv-card" onclick="launchGame('penaltyWheelGame')">
+                    <div>
+                        <div class="tv-card-icon">🎯</div>
+                        <h3 class="tv-card-title">روليت التحديات</h3>
+                        <p class="tv-card-desc">أدر العجلة لتحديد التحدي الطريف الذي سينفذه الفريق الخاسر!</p>
+                    </div>
+                    <div><span class="tv-tag">تحديات حماسية</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 1. Family Feud -->
+        <section id="feudGame" class="game-stage">
+            <div class="stage-header">
+                <h2>🏆 سين جيم التلفزيون</h2>
+                <p>اضغط على الرقم لكشف الإجابة، أو أضف خطأ (❌) عند الإجابة الخاطئة</p>
+            </div>
+            <div class="feud-question" id="feudQuestion"></div>
+            <div class="feud-grid" id="feudGrid"></div>
+            <div class="strikes-box" id="feudStrikes"></div>
+            <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                <button class="btn btn-red" onclick="addFeudStrike()">❌ إجابة خاطئة</button>
+                <button class="btn btn-emerald" onclick="revealAllFeud()">👁️ كشف الكل</button>
+                <button class="btn btn-purple" onclick="nextFeudRound()">السؤال التالي ➡️</button>
+            </div>
+            <div class="award-bar">
+                <button class="btn btn-blue" onclick="changeGlobalScore('a', 1)">+1 نقطة <span class="lbl-a">للأزرق</span></button>
+                <button class="btn btn-pink" onclick="changeGlobalScore('b', 1)">+1 نقطة <span class="lbl-b">للأخضر</span></button>
+            </div>
+        </section>
+
+        <!-- 2. Trivia -->
+        <section id="triviaGame" class="game-stage">
+            <div class="stage-header">
+                <h2>🔔 تحدي المعلومات العام</h2>
+                <p>أول فريق يضرب الجرس أو يرفع يده يختار الإجابة!</p>
+            </div>
+            <div class="buzzer-question" id="tvQuizQ"></div>
+            <div class="buzzer-options" id="tvQuizOpts"></div>
+            <div class="award-bar">
+                <button class="btn btn-blue" onclick="changeGlobalScore('a', 1)">+1 نقطة <span class="lbl-a">للأزرق</span></button>
+                <button class="btn btn-pink" onclick="changeGlobalScore('b', 1)">+1 نقطة <span class="lbl-b">للأخضر</span></button>
+                <button class="btn btn-purple" onclick="nextTvQuiz()">السؤال التالي ➡️</button>
+            </div>
+        </section>
+
+        <!-- 3. Emoji -->
+        <section id="emojiGame" class="game-stage">
+            <div class="stage-header">
+                <h2>🎬 سينما الإيموجي</h2>
+                <p>خمّنوا الاسم أو العبارة التي ترمز إليها هذه الصور!</p>
+            </div>
+            <div class="giant-emoji" id="tvEmojiClue"></div>
+            <div class="reveal-banner" id="tvEmojiAns"></div>
+            <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                <button class="btn btn-gold" onclick="showTvEmojiAns()">👁️ إظهار الإجابة</button>
+                <button class="btn btn-purple" onclick="nextTvEmoji()">اللغز التالي ➡️</button>
+            </div>
+            <div class="award-bar">
+                <button class="btn btn-blue" onclick="changeGlobalScore('a', 1)">+1 نقطة <span class="lbl-a">للأزرق</span></button>
+                <button class="btn btn-pink" onclick="changeGlobalScore('b', 1)">+1 نقطة <span class="lbl-b">للأخضر</span></button>
+            </div>
+        </section>
+
+        <!-- 4. Letter Wheel -->
+        <section id="wheelLetterGame" class="game-stage">
+            <div class="stage-header">
+                <h2>🎡 عجلة الحروف (أتوبيس كومبليت)</h2>
+                <p>اكتبوا: اسم إنسان • حيوان • نبات • جماد • بلاد بنفس الحرف قبل انتهاء الوقت!</p>
+            </div>
+            <div class="tv-wheel-row">
+                <div class="giant-letter" id="tvLetterBox">؟</div>
+                <div class="giant-timer" id="tvWheelTimer">60</div>
+            </div>
+            <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                <button class="btn btn-gold" onclick="spinTvLetter()">🎲 حرف جديد + بدء العداد</button>
+                <button class="btn btn-red" onclick="stopTvWheelTimer()">⏹️ إيقاف العداد</button>
+            </div>
+        </section>
+
+        <!-- 5. Proverb -->
+        <section id="proverbGame" class="game-stage">
+            <div class="stage-header">
+                <h2>📜 أكمل المثل والعبارة</h2>
+                <p>أكملوا الكلمات الناقصة في المثل الظاهر على الشاشة!</p>
+            </div>
+            <div class="proverb-box" id="proverbText"></div>
+            <div class="reveal-banner" id="proverbAns"></div>
+            <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                <button class="btn btn-gold" onclick="revealProverb()">👁️ كشف التكملة</button>
+                <button class="btn btn-purple" onclick="nextProverb()">المثل التالي ➡️</button>
+            </div>
+            <div class="award-bar">
+                <button class="btn btn-blue" onclick="changeGlobalScore('a', 1)">+1 نقطة <span class="lbl-a">للأزرق</span></button>
+                <button class="btn btn-pink" onclick="changeGlobalScore('b', 1)">+1 نقطة <span class="lbl-b">للأخضر</span></button>
+            </div>
+        </section>
+
+        <!-- 6. Memory -->
+        <section id="tvMemoryGame" class="game-stage">
+            <div class="stage-header">
+                <h2>🔢 ذاكرة المربعات المرقمة</h2>
+                <p>نادوا بأرقام المربعات لكشف الأزواج المتطابقة!</p>
+            </div>
+            <div class="tv-mem-grid" id="tvMemGrid"></div>
+            <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                <button class="btn btn-dark" onclick="initTvMemory()">🔄 خلط المربعات</button>
+                <button class="btn btn-blue" onclick="changeGlobalScore('a', 1)">+1 <span class="lbl-a">للأزرق</span></button>
+                <button class="btn btn-pink" onclick="changeGlobalScore('b', 1)">+1 <span class="lbl-b">للأخضر</span></button>
+            </div>
+        </section>
+
+        <!-- 7. Stroop -->
+        <section id="stroopGame" class="game-stage">
+            <div class="stage-header">
+                <h2>🎨 خدعة الألوان والتركيز</h2>
+                <p>انطق <strong>"لون الخط"</strong> المكتوبة به الكلمة وليس الكلمة نفسها!</p>
+            </div>
+            <div><div class="stroop-word" id="stroopDisplay" style="color: #ef4444;">أزرق</div></div>
+            <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                <button class="btn btn-gold" onclick="nextStroop()">⚡ الكلمة التالية</button>
+                <button class="btn btn-blue" onclick="changeGlobalScore('a', 1)">+1 <span class="lbl-a">للأزرق</span></button>
+                <button class="btn btn-pink" onclick="changeGlobalScore('b', 1)">+1 <span class="lbl-b">للأخضر</span></button>
+            </div>
+        </section>
+
+        <!-- 8. Math -->
+        <section id="mathTvGame" class="game-stage">
+            <div class="stage-header">
+                <h2>➕ سباق الحساب الذهني</h2>
+                <p>أسرع شخص ينطق الإجابة الصحيحة بصوت عالٍ يكسب النقطة!</p>
+            </div>
+            <div class="math-tv-display" id="tvMathEq"></div>
+            <div class="reveal-banner" id="tvMathAns"></div>
+            <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                <button class="btn btn-gold" onclick="showTvMathAns()">👁️ إظهار الناتج</button>
+                <button class="btn btn-purple" onclick="nextTvMath()">مسألة جديدة ➡️</button>
+            </div>
+            <div class="award-bar">
+                <button class="btn btn-blue" onclick="changeGlobalScore('a', 1)">+1 نقطة <span class="lbl-a">للأزرق</span></button>
+                <button class="btn btn-pink" onclick="changeGlobalScore('b', 1)">+1 نقطة <span class="lbl-b">للأخضر</span></button>
+            </div>
+        </section>
+
+        <!-- 9. Would You Rather -->
+        <section id="wyrTvGame" class="game-stage">
+            <div class="stage-header">
+                <h2>⚖️ لو خيروك (تصويت الجلسة)</h2>
+                <p>ارفعوا أيديكم للتصويت على الخيار المفضل لديكم!</p>
+            </div>
+            <div class="wyr-tv-split">
+                <div class="wyr-panel" style="background: linear-gradient(135deg, #1d4ed8, #3b82f6);" id="tvWyr1"></div>
+                <div style="font-size: 2rem; font-weight: 900; color: var(--gold);">أو</div>
+                <div class="wyr-panel" style="background: linear-gradient(135deg, #059669, #10B981);" id="tvWyr2"></div>
+            </div>
+            <button class="btn btn-purple" onclick="nextTvWyr()">السؤال التالي ➡️</button>
+        </section>
+
+        <!-- 10. Penalty Wheel -->
+        <section id="penaltyWheelGame" class="game-stage">
+            <div class="stage-header">
+                <h2>🎯 روليت التحديات والأحكام</h2>
+                <p>أدر الروليت لتحديد التحدي الذي سينفذه الفريق الخاسر أمام الجميع!</p>
+            </div>
+            <div class="wheel-display-tv" id="tvPenaltyText">اضغط على الزر لتدوير الروليت!</div>
+            <button class="btn btn-gold" onclick="spinTvPenalty()">🎡 أدر الروليت الآن</button>
+        </section>
+
+        <!-- 11. Huroof TV -->
+        <section id="huroofGame" class="game-stage">
+            <div class="stage-header">
+                <h2>🐝 مسابقة «حروف» التلفزيونية</h2>
+                <p>اضغط على الخلية السداسية لعرض سؤال الحرف، ثم لوّن الخلية للفريق الفائز!</p>
+            </div>
+            <div class="huroof-layout">
+                <div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; font-weight: 800;">
+                    <span style="color: #60a5fa;">🔵 <span class="lbl-a">الأزرق</span>: من الأعلى إلى الأسفل ↕️</span>
+                    <span style="color: #10B981;">🟢 <span class="lbl-b">الأخضر</span>: من اليمين إلى اليسار ↔️</span>
+                </div>
+                <div class="huroof-win-banner" id="huroofWinBanner"></div>
+                <div class="huroof-board-wrap">
+                    <div class="huroof-hex-board" id="huroofHexBoard"></div>
+                </div>
+                <div class="huroof-question-panel">
+                    <div class="huroof-letter-badge" id="huroofSelectedLetter">اختر حرفاً من الخلايا</div>
+                    <div class="huroof-q-text" id="huroofQuestionText">اضغط على أي حرف في اللوحة لبدء التحدي</div>
+                    <div class="huroof-a-text" id="huroofAnswerText"></div>
+                </div>
+                <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                    <button class="btn btn-gold" onclick="revealHuroofAnswer()">👁️ الإجابة</button>
+                    <button class="btn btn-dark" onclick="changeHuroofQuestion()">🔄 سؤال بديل</button>
+                    <button class="btn btn-blue" onclick="colorHuroofCell('a')">🔵 تلوين <span class="lbl-a">للأزرق</span></button>
+                    <button class="btn btn-pink" onclick="colorHuroofCell('b')">🟢 تلوين <span class="lbl-b">للأخضر</span></button>
+                    <button class="btn btn-dark" onclick="colorHuroofCell('none')">⚪ مسح</button>
+                    <button class="btn btn-purple" onclick="initHuroofBoard()">🎲 لوحة جديدة</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 12. Barra Al-Salfa TV -->
+        <section id="salfaGame" class="game-stage">
+            <div class="stage-header">
+                <h2>🕵️ برا السالفة (وضع الشاشة)</h2>
+                <p>يغمض لاعب واحد عينيه، ثم اضغطوا "إظهار الكلمة" للبقية وابدأوا التلميح!</p>
+            </div>
+            <div id="salfaCategory" style="font-size: 1.4rem; color: var(--gold); font-weight: 800;">التصنيف: حيوانات</div>
+            <div class="secret-word-box" id="salfaWordBox">🙈 الكلمة مخفية</div>
+            <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                <button class="btn btn-gold" id="salfaToggleBtn" onclick="toggleSalfaWord()">👁️ إظهار / إخفاء الكلمة</button>
+                <button class="btn btn-purple" onclick="nextSalfaWord()">كلمة جديدة ➡️</button>
+            </div>
+            <div class="award-bar">
+                <button class="btn btn-blue" onclick="changeGlobalScore('a', 1)">+1 نقطة <span class="lbl-a">للأزرق</span></button>
+                <button class="btn btn-pink" onclick="changeGlobalScore('b', 1)">+1 نقطة <span class="lbl-b">للأخضر</span></button>
+            </div>
+        </section>
+
+        <!-- 13. Charades (بدون كلام) -->
+        <section id="charadesGame" class="game-stage">
+            <div class="stage-header">
+                <h2>🎭 بدون كلام (تمثيل صامت)</h2>
+                <p>يقف ممثل الفريق وظهره للشاشة أو يشاهد الكلمة سراً ويمثلها بالإشارة!</p>
+            </div>
+            <div id="charadesCatBadge" style="font-size: 1.35rem; color: #fbbf24; font-weight: 800; margin-bottom: 0.5rem;">التصنيف: وظيفة</div>
+            <div class="tv-wheel-row">
+                <div class="secret-word-box" style="margin: 0; min-width: 340px;" id="charadesWordBox">🙈 اضغط إظهار للممثل</div>
+                <div class="giant-timer" id="charadesTimer">60</div>
+            </div>
+            <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                <button class="btn btn-gold" onclick="toggleCharadesWord()">👁️ إظهار / إخفاء الكلمة</button>
+                <button class="btn btn-emerald" onclick="startCharadesTimer()">⏱️ ابدأ 60 ثانية</button>
+                <button class="btn btn-purple" onclick="nextCharades()">كلمة جديدة ➡️</button>
+            </div>
+            <div class="award-bar">
+                <button class="btn btn-blue" onclick="changeGlobalScore('a', 1)">+1 نقطة <span class="lbl-a">للأزرق</span></button>
+                <button class="btn btn-pink" onclick="changeGlobalScore('b', 1)">+1 نقطة <span class="lbl-b">للأخضر</span></button>
+            </div>
+        </section>
+
+        <!-- 14. Auction Game (المزاد) -->
+        <section id="auctionGame" class="game-stage">
+            <div class="stage-header">
+                <h2>🔨 لعبة المزاد</h2>
+                <p>زايدوا على العدد الذي تستطيعون تسميته، ومن يرسو عليه المزاد يبدأ العداد!</p>
+            </div>
+            <div class="feud-question" id="auctionPrompt"></div>
+            <div class="tv-wheel-row">
+                <div style="background: var(--bg-dark); padding: 1.2rem 2rem; border-radius: 20px; border: 2px solid var(--purple);">
+                    <div style="font-size: 1.1rem; color: var(--text-dim);">أعلى مزايدة</div>
+                    <div style="display: flex; align-items: center; gap: 15px; justify-content: center; margin-top: 8px;">
+                        <button class="score-ctrl" style="width: 38px; height: 38px;" onclick="changeBid(-1)">-</button>
+                        <span id="auctionBidVal" style="font-size: 3rem; font-weight: 900; color: #fff;">5</span>
+                        <button class="score-ctrl" style="width: 38px; height: 38px;" onclick="changeBid(1)">+</button>
+                    </div>
+                </div>
+                <div class="giant-timer" id="auctionTimer">30</div>
+            </div>
+            <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                <button class="btn btn-emerald" onclick="startAuctionTimer()">⏱️ ابدأ 30 ثانية</button>
+                <button class="btn btn-purple" onclick="nextAuction()">تحدي مزاد جديد ➡️</button>
+            </div>
+            <div class="award-bar">
+                <button class="btn btn-blue" onclick="changeGlobalScore('a', 1)">+1 نقطة <span class="lbl-a">للأزرق</span></button>
+                <button class="btn btn-pink" onclick="changeGlobalScore('b', 1)">+1 نقطة <span class="lbl-b">للأخضر</span></button>
+            </div>
+        </section>
+
+        <!-- 15. Who Am I (من أنا؟) -->
+        <section id="whoAmIGame" class="game-stage">
+            <div class="stage-header">
+                <h2>❓ من أنا؟ (تلميحات متدرجة)</h2>
+                <p>اكشف التلميحات واحداً تلو الآخر، وأسرع فريق يكتشف الإجابة يكسب!</p>
+            </div>
+            <div id="whoCatBadge" style="font-size: 1.35rem; color: #fbbf24; font-weight: 800; margin-bottom: 0.5rem;">التصنيف: شخصية / مهنة</div>
+            <div class="clues-list" id="whoCluesList"></div>
+            <div class="reveal-banner" id="whoAnsBanner"></div>
+            <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                <button class="btn btn-gold" onclick="revealNextWhoClue()">💡 كشف التلميح التالي</button>
+                <button class="btn btn-emerald" onclick="revealWhoAns()">👁️ إظهار الإجابة</button>
+                <button class="btn btn-purple" onclick="nextWhoAmI()">لغز جديد ➡️</button>
+            </div>
+            <div class="award-bar">
+                <button class="btn btn-blue" onclick="changeGlobalScore('a', 1)">+1 نقطة <span class="lbl-a">للأزرق</span></button>
+                <button class="btn btn-pink" onclick="changeGlobalScore('b', 1)">+1 نقطة <span class="lbl-b">للأخضر</span></button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Winner / Reset Modal -->
+    <div class="modal-overlay" id="winnerModal" onclick="closeModal(event)">
+        <div class="modal-box" onclick="event.stopPropagation()">
+            <h2>🏆 نتيجة السهرة 🏆</h2>
+            <p id="winnerSummaryText"></p>
+            <button class="btn btn-gold" onclick="document.getElementById('winnerModal').style.display='none'">إغلاق</button>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // SOUND EFFECTS ENGINE (Web Audio API)
+        // ==========================================
+        let soundEnabled = true;
+        let audioCtx = null;
+        function playTone(type) {
+            if (!soundEnabled) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                const now = audioCtx.currentTime;
+
+                if (type === 'win') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.1);
+                    osc.frequency.setValueAtTime(783.99, now + 0.2);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.45);
+                    osc.start(now);
+                    osc.stop(now + 0.45);
+                } else if (type === 'wrong') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(160, now);
+                    osc.frequency.linearRampToValueAtTime(110, now + 0.35);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                } else if (type === 'alarm') {
+                    osc.type = 'square';
+                    osc.frequency.setValueAtTime(880, now);
+                    osc.frequency.setValueAtTime(660, now + 0.15);
+                    osc.frequency.setValueAtTime(880, now + 0.3);
+                    gain.gain.setValueAtTime(0.18, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.5);
+                    osc.start(now);
+                    osc.stop(now + 0.5);
+                } else {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(440, now);
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+                    osc.start(now);
+                    osc.stop(now + 0.1);
+                }
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundToggleBtn').textContent = soundEnabled ? '🔊 الصوت' : '🔇 صامت';
+        }
+
+        // ==========================================
+        // DECK SHUFFLER & GLOBAL SCORES
+        // ==========================================
+        function createDeck(items) {
+            let pool = [];
+            return function getNext() {
+                if (pool.length === 0) {
+                    pool = [...items];
+                    for (let i = pool.length - 1; i > 0; i--) {
+                        const j = Math.floor(Math.random() * (i + 1));
+                        [pool[i], pool[j]] = [pool[j], pool[i]];
+                    }
+                }
+                return pool.pop();
+            };
+        }
+
+        let scores = { a: 0, b: 0 };
+        let teamNames = { a: 'الفريق الأزرق', b: 'الفريق الأخضر' };
+
+        function changeGlobalScore(team, delta) {
+            scores[team] = Math.max(0, scores[team] + delta);
+            document.getElementById(team === 'a' ? 'globalScoreA' : 'globalScoreB').textContent = scores[team];
+            if (delta > 0) playTone('win');
+        }
+
+        function renameTeam(team) {
+            const current = teamNames[team];
+            const next = prompt('أدخل الاسم الجديد للفريق:', current);
+            if (next && next.trim()) {
+                teamNames[team] = next.trim();
+                document.getElementById(team === 'a' ? 'teamAName' : 'teamBName').textContent = teamNames[team];
+                document.querySelectorAll(team === 'a' ? '.lbl-a' : '.lbl-b').forEach(el => {
+                    el.textContent = teamNames[team];
+                });
+            }
+        }
+
+        function resetScores() {
+            scores = { a: 0, b: 0 };
+            document.getElementById('globalScoreA').textContent = '0';
+            document.getElementById('globalScoreB').textContent = '0';
+            playTone('click');
+        }
+
+        function showWinnerModal() {
+            playTone('win');
+            const el = document.getElementById('winnerSummaryText');
+            if (scores.a > scores.b) {
+                el.innerHTML = `🎉 مبروك الفوز لـ <strong style="color:#60a5fa">${teamNames.a}</strong>!<br>النتيجة: ${scores.a} مقابل ${scores.b}`;
+            } else if (scores.b > scores.a) {
+                el.innerHTML = `🎉 مبروك الفوز لـ <strong style="color:#10B981">${teamNames.b}</strong>!<br>النتيجة: ${scores.b} مقابل ${scores.a}`;
+            } else {
+                el.innerHTML = `🤝 تعادل مثير بين الفريقين!<br>النتيجة: ${scores.a} - ${scores.b}`;
+            }
+            document.getElementById('winnerModal').style.display = 'flex';
+        }
+        function closeModal(e) { if (e.target.id === 'winnerModal') e.target.style.display = 'none'; }
+
+        // ==========================================
+        // NAVIGATION
+        // ==========================================
+        let activeTimer = null;
+        function clearAllTimers() { clearInterval(activeTimer); }
+
+        function goHome() {
+            clearAllTimers();
+            document.querySelectorAll('.game-stage').forEach(s => s.style.display = 'none');
+            document.getElementById('tvHub').style.display = 'block';
+            document.getElementById('homeBtn').style.display = 'none';
+        }
+
+        function launchGame(id) {
+            clearAllTimers();
+            playTone('click');
+            document.getElementById('tvHub').style.display = 'none';
+            document.querySelectorAll('.game-stage').forEach(s => s.style.display = 'none');
+            document.getElementById(id).style.display = 'block';
+            document.getElementById('homeBtn').style.display = 'inline-block';
+
+            if (id === 'feudGame') nextFeudRound();
+            if (id === 'triviaGame') nextTvQuiz();
+            if (id === 'emojiGame') nextTvEmoji();
+            if (id === 'proverbGame') nextProverb();
+            if (id === 'tvMemoryGame') initTvMemory();
+            if (id === 'stroopGame') nextStroop();
+            if (id === 'mathTvGame') nextTvMath();
+            if (id === 'wyrTvGame') nextTvWyr();
+            if (id === 'huroofGame') initHuroofBoard();
+            if (id === 'salfaGame') nextSalfaWord();
+            if (id === 'charadesGame') nextCharades();
+            if (id === 'auctionGame') nextAuction();
+            if (id === 'whoAmIGame') nextWhoAmI();
+        }
+
+        // ==========================================
+        // 1. FAMILY FEUD
+        // ==========================================
+        const feudRounds = [
+            { q: 'شيء تفعله أول ما تصحى من النوم؟', ans: [{ text: 'تفقد الجوال', pts: 35 }, { text: 'غسل الوجه / الوضوء', pts: 28 }, { text: 'شرب القهوة أو الماء', pts: 18 }, { text: 'تفريش الأسنان', pts: 10 }, { text: 'إغلاق المنبه', pts: 6 }, { text: 'ترتيب السرير', pts: 3 }] },
+            { q: 'أشهر أكلة في العزائم والولائم؟', ans: [{ text: 'الكبسة / المندي', pts: 42 }, { text: 'المشويات', pts: 22 }, { text: 'ورق العنب', pts: 15 }, { text: 'السمبوسة', pts: 10 }, { text: 'الكنافة / الحلى', pts: 7 }, { text: 'السلطات', pts: 4 }] },
+            { q: 'شيء تأخذه معك دائماً إذا سافرت؟', ans: [{ text: 'الجوال والشاحن', pts: 40 }, { text: 'جواز السفر / الهوية', pts: 25 }, { text: 'الملابس', pts: 15 }, { text: 'العطر', pts: 9 }, { text: 'النظارة الشمسية', pts: 6 }, { text: 'سماعات الأذن', pts: 5 }] },
+            { q: 'عذر شائع يقوله الشخص المتأخر عن الموعد؟', ans: [{ text: 'زحمة السير / الطريق', pts: 45 }, { text: 'راحت علي نومة', pts: 22 }, { text: 'كنت أدور موقف سيارة', pts: 14 }, { text: 'ظرف طارئ في البيت', pts: 9 }, { text: 'نسيت الموعد / الوقت', pts: 6 }, { text: 'السيارة تعطلت', pts: 4 }] },
+            { q: 'شيء تضيعه في البيت باستمرار وتبحث عنه؟', ans: [{ text: 'مفاتيح السيارة / البيت', pts: 38 }, { text: 'الجوال', pts: 26 }, { text: 'ريموت التلفزيون', pts: 16 }, { text: 'الشاحن', pts: 9 }, { text: 'النظارة', pts: 6 }, { text: 'المحفظة', pts: 5 }] },
+            { q: 'أكثر شيء يخاف منه الناس؟', ans: [{ text: 'المرتفعات / الأماكن العالية', pts: 32 }, { text: 'الثعابين والحشرات', pts: 26 }, { text: 'الظلام', pts: 17 }, { text: 'ركوب الطائرة', pts: 11 }, { text: 'الأماكن الضيقة', pts: 8 }, { text: 'طبيب الأسنان', pts: 6 }] },
+            { q: 'مكان تذهب إليه في عطلة نهاية الأسبوع؟', ans: [{ text: 'المطعم أو الكافيه', pts: 36 }, { text: 'المول / السوق', pts: 25 }, { text: 'بيت الأهل / العائلة', pts: 18 }, { text: 'البر / الاستراحة', pts: 10 }, { text: 'البحر / الكورنيش', pts: 7 }, { text: 'السينما', pts: 4 }] },
+            { q: 'شيء تفعله عندما ينقطع الإنترنت فجأة؟', ans: [{ text: 'إعادة تشغيل الراوتر', pts: 44 }, { text: 'التحويل على بيانات الجوال', pts: 24 }, { text: 'تشغيل وضع الطيران وإغلاقه', pts: 13 }, { text: 'سؤال أهل البيت: النت شغال؟', pts: 10 }, { text: 'النوم', pts: 5 }, { text: 'مشاهدة التلفزيون', pts: 4 }] }
+        ];
+        const getNextFeud = createDeck(feudRounds);
+        let currentFeudRound = null, feudStrikes = 0;
+
+        function nextFeudRound() {
+            feudStrikes = 0;
+            document.getElementById('feudStrikes').textContent = '';
+            currentFeudRound = getNextFeud();
+            document.getElementById('feudQuestion').textContent = currentFeudRound.q;
+            document.getElementById('feudGrid').innerHTML = currentFeudRound.ans.map((item, i) => `
+                <div class="feud-slot" id="fslot-${i}" onclick="revealFeudSlot(${i}, '${item.text}', ${item.pts})">
+                    <span class="feud-num">${i + 1}</span>
+                    <span id="ftext-${i}">••••••</span>
+                    <span id="fpts-${i}">؟</span>
+                </div>
+            `).join('');
+        }
+        function revealFeudSlot(i, text, pts) {
+            const slot = document.getElementById(`fslot-${i}`);
+            if (slot.classList.contains('revealed')) return;
+            playTone('win');
+            slot.classList.add('revealed');
+            document.getElementById(`ftext-${i}`).textContent = text;
+            document.getElementById(`fpts-${i}`).textContent = pts;
+        }
+        function revealAllFeud() {
+            if (!currentFeudRound) return;
+            currentFeudRound.ans.forEach((item, i) => revealFeudSlot(i, item.text, item.pts));
+        }
+        function addFeudStrike() {
+            playTone('wrong');
+            if (feudStrikes < 3) {
+                feudStrikes++;
+                document.getElementById('feudStrikes').textContent = '❌ '.repeat(feudStrikes);
+            }
+        }
+
+        // ==========================================
+        // 2. TRIVIA
+        // ==========================================
+        const tvQuizBank = [
+            { q: 'ما هو أكبر كوكب في المجموعة الشمسية؟', opts: ['زحل', 'المشتري', 'الأرض', 'نبتون'], ans: 1 },
+            { q: 'كم عدد لاعبي فريق كرة القدم داخل الملعب؟', opts: ['9 لاعبين', '10 لاعبين', '11 لاعباً', '12 لاعباً'], ans: 2 },
+            { q: 'ما هي العملة الرسمية في اليابان؟', opts: ['اليوان', 'الين', 'الوون', 'البات'], ans: 1 },
+            { q: 'ما هو أسرع طائر في العالم؟', opts: ['النسر الذهبي', 'صقر الشاهين', 'النعامة', 'البومة'], ans: 1 },
+            { q: 'في أي قارة تقع دولة البرازيل؟', opts: ['أوروبا', 'أمريكا الشمالية', 'أمريكا الجنوبية', 'أفريقيا'], ans: 2 },
+            { q: 'ما هو أسرع حيوان بري في العالم؟', opts: ['الفهد', 'الأسد', 'الغزال', 'النمر'], ans: 0 },
+            { q: 'ما هو الكوكب الملقب بالكوكب الأحمر؟', opts: ['الزهرة', 'المريخ', 'المشتري', 'عطارد'], ans: 1 },
+            { q: 'ما هو أطول نهر في العالم؟', opts: ['نهر الأمازون', 'نهر النيل', 'نهر الفرات', 'نهر المسيسيبي'], ans: 1 },
+            { q: 'كم عدد قلوب الأخطبوط؟', opts: ['قلب واحد', 'قلبان', '3 قلوب', '4 قلوب'], ans: 2 },
+            { q: 'ما هي أكبر دولة عربية من حيث المساحة؟', opts: ['السعودية', 'الجزائر', 'مصر', 'السودان'], ans: 1 },
+            { q: 'ما هو الطائر الذي يستطيع الطيران إلى الخلف؟', opts: ['البطريق', 'الطنان', 'الهدهد', 'الغراب'], ans: 1 },
+            { q: 'ما هو أصلب معدن طبيعي على وجه الأرض؟', opts: ['الذهب', 'الألماس', 'الحديد', 'البلاتين'], ans: 1 },
+            { q: 'ما هو أكبر حيوان على وجه الأرض؟', opts: ['الفيل الأفريقي', 'الحوت الأزرق', 'الزرافة', 'قرش الحوت'], ans: 1 },
+            { q: 'ما هي السورة التي تسمى قلب القرآن؟', opts: ['الفاتحة', 'يس', 'البقرة', 'الإخلاص'], ans: 1 }
+        ];
+        const getNextTvQuiz = createDeck(tvQuizBank);
+        function nextTvQuiz() {
+            const item = getNextTvQuiz();
+            document.getElementById('tvQuizQ').textContent = item.q;
+            document.getElementById('tvQuizOpts').innerHTML = item.opts.map((o, i) => `
+                <button class="b-opt" onclick="checkTvQuiz(this, ${i === item.ans}, ${item.ans})">${o}</button>
+            `).join('');
+        }
+        function checkTvQuiz(btn, isCorrect, corrIdx) {
+            const all = document.querySelectorAll('.b-opt');
+            if (isCorrect) { playTone('win'); btn.classList.add('correct'); }
+            else { playTone('wrong'); btn.classList.add('wrong'); all[corrIdx].classList.add('correct'); }
+        }
+
+        // ==========================================
+        // 3. EMOJI CINEMA
+        // ==========================================
+        const tvEmojis = [
+            { clue: '🦁👑', ans: 'فيلم الأسد الملك' }, { clue: '🚢🧊💔', ans: 'فيلم تيتانيك' },
+            { clue: '🕷️🕸️🧑', ans: 'سبايدرمان' }, { clue: '🧞‍♂️🪔🕌', ans: 'علاء الدين والمصباح السحري' },
+            { clue: '❄️⛄👸', ans: 'ملكة الثلج (فروزن)' }, { clue: '🦖🏝️🚙', ans: 'الحديقة الجوراسية' },
+            { clue: '🦇🌃🃏', ans: 'باتمان' }, { clue: '🐠🔍🌊', ans: 'البحث عن نيمو' },
+            { clue: '🐀👨‍🍳🍲', ans: 'الفأر الطباخ (راتاتوي)' }, { clue: '🎈🏠👴👦', ans: 'فيلم فوق (UP)' },
+            { clue: '⚡👓🧙‍♂️', ans: 'هاري بوتر' }, { clue: '🐼🥋👊', ans: 'كونغ فو باندا' },
+            { clue: '🗼🥐🇫🇷', ans: 'برج إيفل / باريس' }, { clue: '🐫🔺🇪🇬', ans: 'أهرامات مصر' },
+            { clue: '🍕🇮🇹👨‍🍳', ans: 'بيتزا إيطالية' }, { clue: '🍣🇯🇵🥢', ans: 'سوشي ياباني' }
+        ];
+        const getNextTvEmoji = createDeck(tvEmojis);
+        let currentEmojiItem = null;
+        function nextTvEmoji() {
+            currentEmojiItem = getNextTvEmoji();
+            document.getElementById('tvEmojiClue').textContent = currentEmojiItem.clue;
+            document.getElementById('tvEmojiAns').textContent = '';
+        }
+        function showTvEmojiAns() {
+            if (currentEmojiItem) { playTone('win'); document.getElementById('tvEmojiAns').textContent = currentEmojiItem.ans; }
+        }
+
+        // ==========================================
+        // 4. LETTER WHEEL
+        // ==========================================
+        const lettersList = ['أ', 'ب', 'ت', 'ث', 'ج', 'ح', 'خ', 'د', 'ر', 'ز', 'س', 'ش', 'ص', 'ع', 'غ', 'ف', 'ق', 'ك', 'ل', 'م', 'ن', 'هـ', 'و', 'ي'];
+        function spinTvLetter() {
+            clearAllTimers();
+            let spins = 0;
+            const box = document.getElementById('tvLetterBox');
+            const anim = setInterval(() => {
+                box.textContent = lettersList[Math.floor(Math.random() * lettersList.length)];
+                spins++;
+                if (spins > 14) { clearInterval(anim); startTvWheelCountdown(); }
+            }, 60);
+        }
+        function startTvWheelCountdown() {
+            let t = 60;
+            const timerEl = document.getElementById('tvWheelTimer');
+            timerEl.textContent = t;
+            activeTimer = setInterval(() => {
+                t--;
+                timerEl.textContent = t;
+                if (t <= 0) { clearAllTimers(); timerEl.textContent = 'انتهى!'; playTone('alarm'); }
+            }, 1000);
+        }
+        function stopTvWheelTimer() { clearAllTimers(); }
+
+        // ==========================================
+        // 5. PROVERBS
+        // ==========================================
+        const proverbs = [
+            { q: 'اللي ما يعرف الصقر ........', a: 'يشويه' }, { q: 'القرد في عين أمه ........', a: 'غزال' },
+            { q: 'عصفور في اليد خير من ........', a: 'عشرة على الشجرة' }, { q: 'إذا كان الكلام من فضة فالسكوت ........', a: 'من ذهب' },
+            { q: 'مد رجليك على قد ........', a: 'لحافك' }, { q: 'الطيور على أشكالها ........', a: 'تقع' },
+            { q: 'الجار قبل ........', a: 'الدار' }, { q: 'الصديق وقت ........', a: 'الضيق' },
+            { q: 'الباب اللي يجيك منه ريح ........', a: 'سده واستريح' }, { q: 'العين بصيرة واليد ........', a: 'قصيرة' },
+            { q: 'في التأني السلامة وفي العجلة ........', a: 'الندامة' }, { q: 'الوقت كالسيف إن لم تقطعه ........', a: 'قطعك' },
+            { q: 'إذا هبت رياحك ........', a: 'فاغتنمها' }, { q: 'أهل مكة أدرى ........', a: 'بشعابها' }
+        ];
+        const getNextProverb = createDeck(proverbs);
+        let currentProverb = null;
+        function nextProverb() {
+            currentProverb = getNextProverb();
+            document.getElementById('proverbText').textContent = currentProverb.q;
+            document.getElementById('proverbAns').textContent = '';
+        }
+        function revealProverb() {
+            if (currentProverb) { playTone('win'); document.getElementById('proverbAns').textContent = currentProverb.a; }
+        }
+
+        // ==========================================
+        // 6. TV MEMORY
+        // ==========================================
+        const tvMemIconSets = [
+            ['🚀', '🍕', '⚽', '🏆', '🐉', '💎', '🎸', '🎯'],
+            ['🦁', '🐧', '🦊', '🐼', '🦋', '🐬', '🦅', '🐢']
+        ];
+        let tvOpenTiles = [], tvMemLock = false;
+        function initTvMemory() {
+            tvOpenTiles = []; tvMemLock = false;
+            const chosenSet = tvMemIconSets[Math.floor(Math.random() * tvMemIconSets.length)];
+            const deck = [...chosenSet, ...chosenSet].sort(() => Math.random() - 0.5);
+            document.getElementById('tvMemGrid').innerHTML = deck.map((icon, idx) => `
+                <div class="tv-mem-tile" id="tvm-${idx}" onclick="clickTvTile(${idx}, '${icon}')">${idx + 1}</div>
+            `).join('');
+        }
+        function clickTvTile(idx, icon) {
+            const tile = document.getElementById(`tvm-${idx}`);
+            if (tvMemLock || tile.classList.contains('open') || tile.classList.contains('done')) return;
+            tile.classList.add('open');
+            tile.textContent = icon;
+            tvOpenTiles.push({ idx, icon, tile });
+            if (tvOpenTiles.length === 2) {
+                tvMemLock = true;
+                const [t1, t2] = tvOpenTiles;
+                if (t1.icon === t2.icon) {
+                    playTone('win');
+                    t1.tile.classList.add('done'); t2.tile.classList.add('done');
+                    tvOpenTiles = []; tvMemLock = false;
+                } else {
+                    setTimeout(() => {
+                        t1.tile.classList.remove('open'); t1.tile.textContent = t1.idx + 1;
+                        t2.tile.classList.remove('open'); t2.tile.textContent = t2.idx + 1;
+                        tvOpenTiles = []; tvMemLock = false;
+                    }, 1000);
+                }
+            }
+        }
+
+        // ==========================================
+        // 7. STROOP
+        // ==========================================
+        const stroopColors = [
+            { name: 'أحمر', hex: '#ef4444' }, { name: 'أزرق', hex: '#2563eb' },
+            { name: 'أخضر', hex: '#16a34a' }, { name: 'أصفر', hex: '#eab308' },
+            { name: 'بنفسجي', hex: '#9333ea' }, { name: 'أسود', hex: '#111827' }
+        ];
+        function nextStroop() {
+            const wordObj = stroopColors[Math.floor(Math.random() * stroopColors.length)];
+            let inkObj = stroopColors[Math.floor(Math.random() * stroopColors.length)];
+            while (inkObj.name === wordObj.name) inkObj = stroopColors[Math.floor(Math.random() * stroopColors.length)];
+            const el = document.getElementById('stroopDisplay');
+            el.textContent = wordObj.name;
+            el.style.color = inkObj.hex;
+        }
+
+        // ==========================================
+        // 8. SPEED MATH
+        // ==========================================
+        let currentTvMathAns = 0;
+        function nextTvMath() {
+            const type = Math.floor(Math.random() * 3);
+            let eq = '';
+            if (type === 0) { const a = Math.floor(Math.random() * 45) + 12, b = Math.floor(Math.random() * 38) + 9; currentTvMathAns = a + b; eq = `${a} + ${b} = ؟`; }
+            else if (type === 1) { const a = Math.floor(Math.random() * 50) + 35, b = Math.floor(Math.random() * 28) + 7; currentTvMathAns = a - b; eq = `${a} - ${b} = ؟`; }
+            else { const a = Math.floor(Math.random() * 9) + 4, b = Math.floor(Math.random() * 8) + 3; currentTvMathAns = a * b; eq = `${a} × ${b} = ؟`; }
+            document.getElementById('tvMathEq').textContent = eq;
+            document.getElementById('tvMathAns').textContent = '';
+        }
+        function showTvMathAns() { playTone('win'); document.getElementById('tvMathAns').textContent = `الإجابة: ${currentTvMathAns}`; }
+
+        // ==========================================
+        // 9. WOULD YOU RATHER
+        // ==========================================
+        const tvWyrBank = [
+            ['تسافر حول العالم مجاناً لمدة سنة', 'تحصل على مليون ريال وتبقى في مدينتك'],
+            ['تستطيع التحدث بجميع لغات العالم', 'تستطيع فهم لغة الحيوانات'],
+            ['تعيش في قصر بدون إنترنت', 'تعيش في غرفة صغيرة بأسرع إنترنت'],
+            ['تمتلك القدرة على الطيران في السماء', 'تمتلك القدرة على الاختفاء عن الأنظار'],
+            ['تقرأ أفكار الناس من حولك', 'تعرف ما سيحدث في المستقبل'],
+            ['تربح سيارة أحلامك الآن', 'تربح تذاكر سفر مفتوحة مدى الحياة'],
+            ['تستطيع إيقاف الزمن لمدة 10 دقائق يومياً', 'تستطيع الرجوع بالزمن 5 دقائق للخلف']
+        ];
+        const getNextTvWyr = createDeck(tvWyrBank);
+        function nextTvWyr() {
+            const pair = getNextTvWyr();
+            document.getElementById('tvWyr1').textContent = pair[0];
+            document.getElementById('tvWyr2').textContent = pair[1];
+        }
+
+        // ==========================================
+        // 10. PENALTY WHEEL
+        // ==========================================
+        const tvPenalties = [
+            'الفريق الخاسر يصفق للفريق الفائز بحرارة لمدة 10 ثوانٍ! 👏',
+            'يقوم ممثل عن الفريق الخاسر بتقليد صوت حيوان يختاره الفائزون! 🦁',
+            'يحضر الفريق الخاسر الماء أو الضيافة للجميع! ☕',
+            'يروي أحد أعضاء الفريق موقفاً مضحكاً حصل له! 😂',
+            'يمدح الفريق الخاسر الفريق الفائز بـ 3 جمل حماسية! 🏆',
+            'يعدّ ممثل الفريق من 20 إلى 1 بالعكس بأقصى سرعة دون خطأ! 🔢',
+            'يعطي الفريق الخاسر نقطتين إضافيتين هدية للفريق الفائز! 🎁'
+        ];
+        const getNextPenalty = createDeck(tvPenalties);
+        function spinTvPenalty() {
+            const el = document.getElementById('tvPenaltyText');
+            let count = 0;
+            const anim = setInterval(() => {
+                el.textContent = tvPenalties[Math.floor(Math.random() * tvPenalties.length)];
+                count++;
+                if (count > 14) { clearInterval(anim); el.textContent = getNextPenalty(); playTone('win'); }
+            }, 80);
+        }
+
+        // ==========================================
+        // 11. HUROOF TV (WITH AUTO PATH DETECTION)
+        // ==========================================
+        const huroofQA = {
+            'أ': [{ q: 'أكبر قارة في العالم من حيث المساحة؟', a: 'آسيا' }, { q: 'أطول قمة جبلية في العالم؟', a: 'إيفرست' }, { q: 'أول الخلفاء الراشدين؟', a: 'أبو بكر الصديق' }, { q: 'عاصمة الإمارات العربية المتحدة؟', a: 'أبوظبي' }],
+            'ب': [{ q: 'مدينة أوروبية تلقب بمدينة النور؟', a: 'باريس' }, { q: 'طائر بحري لا يطير ويعيش في القطب؟', a: 'بطريق' }, { q: 'أكبر دولة في أمريكا الجنوبية؟', a: 'البرازيل' }, { q: 'فاكهة صيفية حمراء من الداخل وخضراء من الخارج؟', a: 'بطيخ' }],
+            'ت': [{ q: 'حيوان برمائي ضخم له فك قوي؟', a: 'تمساح' }, { q: 'أشهر ثمرة تشتهر بها السعودية؟', a: 'تمر' }, { q: 'فاكهة سقطت على رأس نيوتن؟', a: 'تفاحة' }, { q: 'دولة عربية عاصمتها تحمل نفس اسمها؟', a: 'تونس' }],
+            'ث': [{ q: 'حيوان يُضرب به المثل في المكر؟', a: 'ثعلب' }, { q: 'جهاز لحفظ الطعام بارداً في المطبخ؟', a: 'ثلاجة' }, { q: 'نبات ذو رائحة نفاذة يشبه البصل؟', a: 'ثوم' }, { q: 'ماء متجمد يتساقط من السماء؟', a: 'ثلج' }],
+            'ج': [{ q: 'حيوان يلقب بسفينة الصحراء؟', a: 'جمل' }, { q: 'أكبر دولة عربية مساحة؟', a: 'الجزائر' }, { q: 'مدينة سعودية تلقب بعروس البحر الأحمر؟', a: 'جدة' }, { q: 'خضار برتقالي يقوي النظر؟', a: 'جزر' }],
+            'ح': [{ q: 'أضخم كائن حي في المحيطات؟', a: 'حوت أزرق' }, { q: 'حيوان يُستخدم في الفروسية والسباقات؟', a: 'حصان' }, { q: 'طائر يرمز للسلام في العالم؟', a: 'حمامة' }, { q: 'زاحف يتغير لونه حسب البيئة؟', a: 'حرباء' }],
+            'خ': [{ q: 'حيوان أليف نأخذ منه الصوف؟', a: 'خروف' }, { q: 'خضار أخضر طويل غني بالماء؟', a: 'خيار' }, { q: 'مخلوق ليلي يطير بالموجات الصوتية؟', a: 'خفاش' }, { q: 'بيت من القماش يُنصب في البر؟', a: 'خيمة' }],
+            'د': [{ q: 'حيوان بحري ذكي وصديق للإنسان؟', a: 'دولفين' }, { q: 'مدينة إماراتية تضم برج خليفة؟', a: 'دبي' }, { q: 'عاصمة دولة قطر؟', a: 'الدوحة' }, { q: 'أقدم عاصمة مأهولة في التاريخ؟', a: 'دمشق' }],
+            'ذ': [{ q: 'معدن ثمين أصفر اللون؟', a: 'ذهب' }, { q: 'حيوان مفترس يعوي في مجموعات؟', a: 'ذئب' }, { q: 'نبات حبوبه صفراء يُصنع منه الفشار؟', a: 'ذرة' }, { q: 'جزء من جسم الإنسان يمتد من الكتف لليد؟', a: 'ذراع' }],
+            'ر': [{ q: 'عاصمة المملكة العربية السعودية؟', a: 'الرياض' }, { q: 'شهر الصيام عند المسلمين؟', a: 'رمضان' }, { q: 'فاكهة حمراء مليئة بالحبوب؟', a: 'رمان' }, { q: 'عاصمة دولة إيطاليا؟', a: 'روما' }],
+            'ز': [{ q: 'أطول حيوان بري في العالم؟', a: 'زرافة' }, { q: 'شجرة مباركة يُستخرج منها الزيت؟', a: 'زيتون' }, { q: 'كوكب يشتهر بحلقاته الجميلة؟', a: 'زحل' }, { q: 'بهار أصفر غالي الثمن للقهوة؟', a: 'زعفران' }],
+            'س': [{ q: 'حيوان بطيء يحمل بيته على ظهره؟', a: 'سلحفاة' }, { q: 'أداة حادة للتقطيع في المطبخ؟', a: 'سكين' }, { q: 'أداة تُستخدم لمعرفة الوقت؟', a: 'ساعة' }, { q: 'عاصمة كوريا الجنوبية؟', a: 'سيول' }],
+            'ش': [{ q: 'نجم يمد الأرض بالضوء والحرارة؟', a: 'شمس' }, { q: 'أشهر مشروب ساخن من أوراق مجففة؟', a: 'شاي' }, { q: 'أشد فصول السنة برودة؟', a: 'شتاء' }, { q: 'سقوط المياه من مكان مرتفع في النهر؟', a: 'شلال' }],
+            'ص': [{ q: 'طائر جارح يُستخدم في الصيد؟', a: 'صقر' }, { q: 'أرض رملية شاسعة قليلة الأمطار؟', a: 'صحراء' }, { q: 'أشد فصول السنة حرارة؟', a: 'صيف' }, { q: 'عاصمة دولة اليمن؟', a: 'صنعاء' }],
+            'ض': [{ q: 'حيوان برمائي يصدر صوت النقيق؟', a: 'ضفدع' }, { q: 'زاحف صحراوي شهير في الخليج؟', a: 'ضب' }, { q: 'سحاب منخفض يلامس الأرض؟', a: 'ضباب' }, { q: 'شخص يزورك في بيتك وتكرمه؟', a: 'ضيف' }],
+            'ط': [{ q: 'وسيلة نقل جوية حديثة؟', a: 'طائرة' }, { q: 'طائر يتميز بذيله الملون الجميل؟', a: 'طاووس' }, { q: 'شخص يعالج المرضى في المستشفى؟', a: 'طبيب' }, { q: 'عاصمة دولة اليابان؟', a: 'طوكيو' }],
+            'ظ': [{ q: 'ما يتكون على الأرض عند حجب الشمس؟', a: 'ظل' }, { q: 'غزال صغير رشيق؟', a: 'ظبي' }, { q: 'غلاف ورقي توضع بداخله الرسائل؟', a: 'ظرف' }, { q: 'إحساس شديد بالحاجة لشرب الماء؟', a: 'ظمأ' }],
+            'ع': [{ q: 'حشرة ذات ثمانية أرجل تنسج الخيوط؟', a: 'عنكبوت' }, { q: 'مادة حلوة يصنعها النحل؟', a: 'عسل' }, { q: 'حشرة صحراوية سامة ترفع ذيلها؟', a: 'عقرب' }, { q: 'دولة خليجية في جنوب شرق الجزيرة؟', a: 'عُمان' }],
+            'غ': [{ q: 'حيوان بري رشيق وسريع الجري؟', a: 'غزال' }, { q: 'طائر أسود اللون ذكي جداً؟', a: 'غراب' }, { q: 'مساحة شاسعة مليئة بالأشجار؟', a: 'غابة' }, { q: 'جهاز لتسخين الماء في المطبخ؟', a: 'غلاية' }],
+            'ف': [{ q: 'أضخم حيوان بري على وجه الأرض؟', a: 'فيل' }, { q: 'أسرع حيوان بري في العالم؟', a: 'فهد' }, { q: 'فاكهة حمراء صغيرة بذورها على سطحها؟', a: 'فراولة' }, { q: 'كوب صغير تُشرب فيه القهوة؟', a: 'فنجان' }],
+            'ق': [{ q: 'الجسم السماوي الذي يدور حول الأرض؟', a: 'قمر' }, { q: 'مشروب عربي أصيل يُقدم في الفناجين؟', a: 'قهوة' }, { q: 'وسيلة نقل تسير على قضبان حديدية؟', a: 'قطار' }, { q: 'عاصمة دولة مصر؟', a: 'القاهرة' }],
+            'ك': [{ q: 'أشهر أكلة شعبية سعودية؟', a: 'كبسة' }, { q: 'حيوان أسترالي يحمل صغاره في جراب؟', a: 'كنغر' }, { q: 'دولة خليجية عاصمتها تحمل اسمها؟', a: 'الكويت' }, { q: 'حلى شرقي بالجبن أو القشطة والقطر؟', a: 'كنافة' }],
+            'ل': [{ q: 'فاكهة حمضية صفراء اللون؟', a: 'ليمون' }, { q: 'حجر كريم أبيض يتكون داخل المحار؟', a: 'لؤلؤ' }, { q: 'عضو في الفم مسؤول عن التذوق؟', a: 'لسان' }, { q: 'عاصمة دولة بريطانيا؟', a: 'لندن' }],
+            'م': [{ q: 'الكوكب الملقب بالكوكب الأحمر؟', a: 'المريخ' }, { q: 'فاكهة صفراء غنية بالبوتاسيوم؟', a: 'موز' }, { q: 'سائل شفاف هو أساس الحياة؟', a: 'ماء' }, { q: 'أقدس مدينة عند المسلمين؟', a: 'مكة المكرمة' }],
+            'ن': [{ q: 'أطول نهر في العالم؟', a: 'النيل' }, { q: 'حيوان مفترس مخطط الجلد؟', a: 'نمر' }, { q: 'حشرة نشيطة تصنع العسل؟', a: 'نحلة' }, { q: 'أكبر طائر في العالم ولا يطير؟', a: 'نعامة' }],
+            'هـ': [{ q: 'طائر ذُكر في قصة النبي سليمان؟', a: 'هدهد' }, { q: 'بناء أثري ضخم في مصر؟', a: 'هرم' }, { q: 'دولة آسيوية عاصمتها نيودلهي؟', a: 'الهند' }, { q: 'بهار أخضر يُضاف للقهوة العربية؟', a: 'هيل' }],
+            'و': [{ q: 'مكان أخضر به ماء ونخيل بالصحراء؟', a: 'واحة' }, { q: 'زهرة جميلة ذات رائحة عطرية؟', a: 'وردة' }, { q: 'مادة من الخشب للكتابة والطباعة؟', a: 'ورق' }, { q: 'مجرى مائي يتدفق عند الأمطار؟', a: 'وادي' }],
+            'ي': [{ q: 'دولة آسيوية متقدمة تُعرف بالتكنولوجيا؟', a: 'اليابان' }, { q: 'حجر كريم أخضر أو أحمر اللون؟', a: 'ياقوت' }, { q: 'دولة عربية جنوب شبه الجزيرة؟', a: 'اليمن' }, { q: 'فاكهة تشبه البرتقال وأصغر حجماً؟', a: 'يوسفي' }]
+        };
+
+        let activeHuroofCellId = null, currentHuroofLetter = null, currentHuroofQIndex = 0;
+        let hexGridState = [];
+
+        function initHuroofBoard() {
+            activeHuroofCellId = null;
+            currentHuroofLetter = null;
+            hexGridState = Array.from({ length: 5 }, () => Array(5).fill('none'));
+            document.getElementById('huroofWinBanner').textContent = '';
+            document.getElementById('huroofSelectedLetter').textContent = 'اختر حرفاً من الخلايا السداسية';
+            document.getElementById('huroofQuestionText').textContent = 'اضغط على أي حرف في اللوحة لبدء التحدي';
+            document.getElementById('huroofAnswerText').textContent = '';
+
+            const shuffled = [...Object.keys(huroofQA)].sort(() => Math.random() - 0.5).slice(0, 25);
+            const boardEl = document.getElementById('huroofHexBoard');
+            let html = '', idx = 0;
+            for (let r = 0; r < 5; r++) {
+                html += `<div class="hex-row ${r % 2 === 1 ? 'offset' : ''}">`;
+                for (let c = 0; c < 5; c++) {
+                    const letter = shuffled[idx++];
+                    const cellId = `hex-${r}-${c}`;
+                    html += `<div class="hex-cell" id="${cellId}" onclick="selectHuroofCell('${cellId}', '${letter}')">${letter}</div>`;
+                }
+                html += `</div>`;
+            }
+            boardEl.innerHTML = html;
+        }
+
+        function selectHuroofCell(cellId, letter) {
+            document.querySelectorAll('.hex-cell').forEach(el => el.classList.remove('active-letter'));
+            const cell = document.getElementById(cellId);
+            if (cell) cell.classList.add('active-letter');
+            activeHuroofCellId = cellId;
+            currentHuroofLetter = letter;
+            currentHuroofQIndex = Math.floor(Math.random() * huroofQA[letter].length);
+            displayHuroofQA();
+        }
+
+        function displayHuroofQA() {
+            if (!currentHuroofLetter) return;
+            const list = huroofQA[currentHuroofLetter];
+            const item = list[currentHuroofQIndex % list.length];
+            document.getElementById('huroofSelectedLetter').textContent = `حرف ( ${currentHuroofLetter} )`;
+            document.getElementById('huroofQuestionText').textContent = item.q;
+            document.getElementById('huroofAnswerText').textContent = '';
+        }
+
+        function revealHuroofAnswer() {
+            if (!currentHuroofLetter) return;
+            playTone('win');
+            const list = huroofQA[currentHuroofLetter];
+            document.getElementById('huroofAnswerText').textContent = `الإجابة: ${list[currentHuroofQIndex % list.length].a}`;
+        }
+
+        function changeHuroofQuestion() {
+            if (!currentHuroofLetter) return;
+            currentHuroofQIndex++;
+            displayHuroofQA();
+        }
+
+        function colorHuroofCell(team) {
+            if (!activeHuroofCellId) return;
+            const cell = document.getElementById(activeHuroofCellId);
+            if (!cell) return;
+            cell.classList.remove('team-a', 'team-b', 'active-letter');
+            const [, rStr, cStr] = activeHuroofCellId.split('-');
+            const r = parseInt(rStr), c = parseInt(cStr);
+            hexGridState[r][c] = team;
+            if (team === 'a') { cell.classList.add('team-a'); playTone('win'); }
+            else if (team === 'b') { cell.classList.add('team-b'); playTone('win'); }
+            checkHuroofWin();
+        }
+
+        function getHexNeighbors(r, c) {
+            const oddDirs = [[-1, 0], [-1, 1], [0, -1], [0, 1], [1, 0], [1, 1]];
+            const evenDirs = [[-1, -1], [-1, 0], [0, -1], [0, 1], [1, -1], [1, 0]];
+            const dirs = r % 2 === 1 ? oddDirs : evenDirs;
+            return dirs.map(([dr, dc]) => [r + dr, c + dc]).filter(([nr, nc]) => nr >= 0 && nr < 5 && nc >= 0 && nc < 5);
+        }
+
+        function checkHuroofWin() {
+            const banner = document.getElementById('huroofWinBanner');
+            let visitedA = Array.from({ length: 5 }, () => Array(5).fill(false));
+            let queueA = [];
+            for (let c = 0; c < 5; c++) if (hexGridState[0][c] === 'a') { queueA.push([0, c]); visitedA[0][c] = true; }
+            while (queueA.length) {
+                const [r, c] = queueA.shift();
+                if (r === 4) { banner.textContent = `🎉 مبروك! ${teamNames.a} أكمل المسار من الأعلى للأسفل!`; playTone('alarm'); return; }
+                for (const [nr, nc] of getHexNeighbors(r, c)) {
+                    if (!visitedA[nr][nc] && hexGridState[nr][nc] === 'a') { visitedA[nr][nc] = true; queueA.push([nr, nc]); }
+                }
+            }
+            let visitedB = Array.from({ length: 5 }, () => Array(5).fill(false));
+            let queueB = [];
+            for (let r = 0; r < 5; r++) if (hexGridState[r][0] === 'b') { queueB.push([r, 0]); visitedB[r][0] = true; }
+            while (queueB.length) {
+                const [r, c] = queueB.shift();
+                if (c === 4) { banner.textContent = `🎉 مبروك! ${teamNames.b} أكمل المسار من اليمين لليسار!`; playTone('alarm'); return; }
+                for (const [nr, nc] of getHexNeighbors(r, c)) {
+                    if (!visitedB[nr][nc] && hexGridState[nr][nc] === 'b') { visitedB[nr][nc] = true; queueB.push([nr, nc]); }
+                }
+            }
+            banner.textContent = '';
+        }
+
+        // ==========================================
+        // 12. BARRA AL-SALFA TV
+        // ==========================================
+        const salfaBank = [
+            { cat: 'أكلات', word: 'شاورما' }, { cat: 'أكلات', word: 'كبسة' }, { cat: 'أكلات', word: 'بيتزا' },
+            { cat: 'حيوانات', word: 'بطريق' }, { cat: 'حيوانات', word: 'زرافة' }, { cat: 'حيوانات', word: 'أخطبوط' },
+            { cat: 'أماكن', word: 'المطار' }, { cat: 'أماكن', word: 'المستشفى' }, { cat: 'أماكن', word: 'البر' },
+            { cat: 'أشياء', word: 'مكيف' }, { cat: 'أشياء', word: 'مظلة مطر' }, { cat: 'أشياء', word: 'جواز سفر' }
+        ];
+        const getNextSalfa = createDeck(salfaBank);
+        let currentSalfa = null, salfaVisible = false;
+
+        function nextSalfaWord() {
+            currentSalfa = getNextSalfa();
+            salfaVisible = false;
+            document.getElementById('salfaCategory').textContent = `التصنيف: ${currentSalfa.cat}`;
+            document.getElementById('salfaWordBox').textContent = '🙈 الكلمة مخفية';
+        }
+        function toggleSalfaWord() {
+            if (!currentSalfa) return;
+            salfaVisible = !salfaVisible;
+            document.getElementById('salfaWordBox').textContent = salfaVisible ? currentSalfa.word : '🙈 الكلمة مخفية';
+        }
+
+        // ==========================================
+        // 13. CHARADES (بدون كلام - وظائف، أكلات، هوايات ومواقف)
+        // ==========================================
+        const charadesBank = [
+            // وظائف ومهن
+            { cat: 'وظيفة / مهنة', word: 'طبيب أسنان' },
+            { cat: 'وظيفة / مهنة', word: 'حلاق' },
+            { cat: 'وظيفة / مهنة', word: 'طباخ / شيف' },
+            { cat: 'وظيفة / مهنة', word: 'رجل إطفاء' },
+            { cat: 'وظيفة / مهنة', word: 'مصور فوتوغرافي' },
+            { cat: 'وظيفة / مهنة', word: 'حارس مرمى' },
+            { cat: 'وظيفة / مهنة', word: 'طيار' },
+            { cat: 'وظيفة / مهنة', word: 'شرطي مرور' },
+            { cat: 'وظيفة / مهنة', word: 'خياط ملابس' },
+            { cat: 'وظيفة / مهنة', word: 'نجار' },
+            { cat: 'وظيفة / مهنة', word: 'مذيع أخبار' },
+            { cat: 'وظيفة / مهنة', word: 'سائق سباقات' },
+            { cat: 'وظيفة / مهنة', word: 'عامل بناء' },
+            { cat: 'وظيفة / مهنة', word: 'مُدرّس رياضيات' },
+            { cat: 'وظيفة / مهنة', word: 'رائد فضاء' },
+            // أكلات ومشروبات
+            { cat: 'أكلة / تحضير طعام', word: 'أكل سباغيتي (مكرونة)' },
+            { cat: 'أكلة / تحضير طعام', word: 'تقشير البصل والبكاء' },
+            { cat: 'أكلة / تحضير طعام', word: 'أكل شاورما ساخنة' },
+            { cat: 'أكلة / تحضير طعام', word: 'عجن وفرد البيتزا' },
+            { cat: 'أكلة / تحضير طعام', word: 'أكل الذرة المشوية' },
+            { cat: 'أكلة / تحضير طعام', word: 'شرب قهوة ساخنة جداً' },
+            { cat: 'أكلة / تحضير طعام', word: 'أكل بطيخ (حبحب)' },
+            { cat: 'أكلة / تحضير طعام', word: 'تقشير موزة' },
+            { cat: 'أكلة / تحضير طعام', word: 'شوي اللحم على الفحم' },
+            { cat: 'أكلة / تحضير طعام', word: 'تذوق ليمون حامض جداً' },
+            { cat: 'أكلة / تحضير طعام', word: 'أكل آيس كريم قبل ما يذوب' },
+            { cat: 'أكلة / تحضير طعام', word: 'تقطيع السلطة' },
+            // هوايات ورياضات
+            { cat: 'هواية / رياضة', word: 'صيد السمك بالسنارة' },
+            { cat: 'هواية / رياضة', word: 'السباحة في البحر' },
+            { cat: 'هواية / رياضة', word: 'رسم لوحة فنية' },
+            { cat: 'هواية / رياضة', word: 'رفع الأثقال' },
+            { cat: 'هواية / رياضة', word: 'الرماية بالقوس والسهم' },
+            { cat: 'هواية / رياضة', word: 'ركوب الخيل' },
+            { cat: 'هواية / رياضة', word: 'لعب البولينج' },
+            { cat: 'هواية / رياضة', word: 'التزلج على الجليد' },
+            { cat: 'هواية / رياضة', word: 'لعب التنس' },
+            { cat: 'هواية / رياضة', word: 'تسلق الجبال' },
+            { cat: 'هواية / رياضة', word: 'ركوب الدراجة الهوائية' },
+            { cat: 'هواية / رياضة', word: 'لعب الشطرنج بتركيز' },
+            { cat: 'هواية / رياضة', word: 'التخييم وإشعال النار' },
+            // مواقف يومية
+            { cat: 'موقف يومي', word: 'تنظيف الأسنان بالفرشاة' },
+            { cat: 'موقف يومي', word: 'البحث عن مفاتيح ضائعة' },
+            { cat: 'موقف يومي', word: 'المشي على أرضية زلقة' },
+            { cat: 'موقف يومي', word: 'تصوير سيلفي جماعي' },
+            { cat: 'موقف يومي', word: 'محاولة قتل بعوضة مزعجة' },
+            { cat: 'موقف يومي', word: 'إدخال الخيط في ثقب الإبرة' }
+        ];
+        const getNextCharade = createDeck(charadesBank);
+        let currentCharadeObj = null, charadeVisible = false;
+
+        function nextCharades() {
+            clearAllTimers();
+            currentCharadeObj = getNextCharade();
+            charadeVisible = false;
+            document.getElementById('charadesCatBadge').textContent = `التصنيف: ${currentCharadeObj.cat}`;
+            document.getElementById('charadesWordBox').textContent = '🙈 اضغط إظهار للممثل';
+            document.getElementById('charadesTimer').textContent = '60';
+        }
+        function toggleCharadesWord() {
+            if (!currentCharadeObj) return;
+            charadeVisible = !charadeVisible;
+            document.getElementById('charadesWordBox').textContent = charadeVisible ? currentCharadeObj.word : '🙈 الكلمة مخفية';
+        }
+        function startCharadesTimer() {
+            clearAllTimers();
+            let t = 60;
+            const el = document.getElementById('charadesTimer');
+            el.textContent = t;
+            activeTimer = setInterval(() => {
+                t--;
+                el.textContent = t;
+                if (t <= 0) { clearAllTimers(); el.textContent = 'انتهى!'; playTone('alarm'); }
+            }, 1000);
+        }
+
+        // ==========================================
+        // 14. AUCTION GAME (المزاد - وظائف، أكلات، هوايات وتحديات متنوعة)
+        // ==========================================
+        const auctionPrompts = [
+            // أكلات ومشروبات
+            'كم أكلة شعبية عربية تستطيعون تسميتها في 30 ثانية؟',
+            'كم نوع فاكهة تستطيعون ذكره في 30 ثانية؟',
+            'كم نوع خضار تستطيعون ذكره في 30 ثانية؟',
+            'كم نوع حلى أو حلويات شرقية وغربية تستطيعون ذكره؟',
+            'كم مشروب ساخن أو بارد تستطيعون تسميته؟',
+            'كم نوع بهارات أو توابل موجودة في المطبخ؟',
+            'كم وجبة سريعة أو سندويش مشهور تستطيعون ذكره؟',
+            'كم نوع مكسرات أو مقرمشات تستطيعون تسميته؟',
+            // وظائف ومهن
+            'كم وظيفة أو مهنة طبية وصحية تستطيعون ذكرها؟',
+            'كم مهنة يعمل صاحبها في البناء أو الهندسة والصيانة؟',
+            'كم وظيفة يرتدي صاحبها زياً رسمياً موحداً؟',
+            'كم مهنة مرتبطة بالبحر أو الطيران والسفر؟',
+            'كم وظيفة موجودة داخل المدرسة أو الجامعة؟',
+            'كم مهنة إعلامية أو فنية وتقنية تستطيعون ذكرها؟',
+            // هوايات ورياضات
+            'كم هواية منزلية أو يدوية تستطيعون ذكرها؟',
+            'كم رياضة تُلعب بالكرة تستطيعون تسميتها؟',
+            'كم رياضة مائية أو أولمبية تستطيعون ذكرها؟',
+            'كم هواية يمارسها الناس في الرحلات والبر؟',
+            'كم لعبة شعبية أو ورقية ولوحية تستطيعون ذكرها؟',
+            // مواضيع عامة ممتعة
+            'كم دولة عربية تستطيعون ذكرها في 30 ثانية؟',
+            'كم عاصمة دولة في العالم تستطيعون ذكرها؟',
+            'كم شركة سيارات عالمية تستطيعون تسميتها؟',
+            'كم حيواناً يبدأ بحرف الألف أو الباء أو الميم؟',
+            'كم شيء موجود داخل السيارة تستطيعون تسميته؟',
+            'كم جهاز كهربائي موجود في البيت تستطيعون ذكره؟',
+            'كم مدينة سعودية أو خليجية تستطيعون ذكرها؟',
+            'كم نادياً رياضياً عربياً أو عالمياً تستطيعون تسميته؟',
+            'كم تطبيقاً مشهوراً على الجوال تستطيعون ذكره؟'
+        ];
+        const getNextAuction = createDeck(auctionPrompts);
+        let currentBid = 5;
+
+        function nextAuction() {
+            clearAllTimers();
+            currentBid = 5;
+            document.getElementById('auctionBidVal').textContent = currentBid;
+            document.getElementById('auctionTimer').textContent = '30';
+            document.getElementById('auctionPrompt').textContent = getNextAuction();
+        }
+        function changeBid(d) {
+            currentBid = Math.max(1, currentBid + d);
+            document.getElementById('auctionBidVal').textContent = currentBid;
+            playTone('click');
+        }
+        function startAuctionTimer() {
+            clearAllTimers();
+            let t = 30;
+            const el = document.getElementById('auctionTimer');
+            el.textContent = t;
+            activeTimer = setInterval(() => {
+                t--;
+                el.textContent = t;
+                if (t <= 0) { clearAllTimers(); el.textContent = 'انتهى!'; playTone('alarm'); }
+            }, 1000);
+        }
+
+        // ==========================================
+        // 15. WHO AM I (من أنا؟ - وظائف، أكلات، هوايات وشخصيات)
+        // ==========================================
+        const whoAmIBank = [
+            // وظائف ومهن
+            {
+                cat: 'وظيفة / مهنة',
+                ans: 'الطيار',
+                clues: [
+                    '1. أعمل في مكان مرتفع جداً فوق السحاب وأتنقل بين الدول يومياً',
+                    '2. أستخدم أجهزة ملاحة دقيقة وأتواصل باستمرار مع برج المراقبة',
+                    '3. أجلس في قمرة القيادة وأحمل مئات المسافرين بأمان'
+                ]
+            },
+            {
+                cat: 'وظيفة / مهنة',
+                ans: 'رجل الإطفاء',
+                clues: [
+                    '1. أرتدي ملابس خاصة مقاومة للحرارة العالية وخوذة واقية',
+                    '2. أستجيب لنداءات الطوارئ بسرعة كبيرة في أي وقت',
+                    '3. مهمتي الأساسية إنقاذ الأرواح وإخماد الحرائق بالماء والرغوة'
+                ]
+            },
+            {
+                cat: 'وظيفة / مهنة',
+                ans: 'طبيب الأسنان',
+                clues: [
+                    '1. أستخدم كرسياً متحركاً وإضاءة مركزة وأدوات معدنية دقيقة',
+                    '2. أنصح الناس دائماً بتقليل السكريات واستخدام الفرشاة مرتين يومياً',
+                    '3. أعالج التسوس وأقوم بتقويم وتبييض الأسنان'
+                ]
+            },
+            {
+                cat: 'وظيفة / مهنة',
+                ans: 'الخباز / الفران',
+                clues: [
+                    '1. يبدأ عملي مبكراً جداً قبل شروق الشمس',
+                    '2. أتعامل يومياً مع الدقيق والماء والخميرة ودرجات الحرارة العالية',
+                    '3. أُخرج من الفرن أرغفة ساخنة تفوح رائحتها في الحي'
+                ]
+            },
+            {
+                cat: 'وظيفة / مهنة',
+                ans: 'المهندس المعماري',
+                clues: [
+                    '1. أجمع بين الفن والرياضيات في عملي اليومي',
+                    '2. أرسم المخططات والرسومات الهندسية قبل وضع أي حجر',
+                    '3. أصمم شكل المنازل والأبراج والجسور من الخارج والداخل'
+                ]
+            },
+            {
+                cat: 'وظيفة / مهنة',
+                ans: 'حكم كرة القدم',
+                clues: [
+                    '1. أركض في الملعب طوال 90 دقيقة دون أن ألمس الكرة بقدمي تقريباً',
+                    '2. أحمل في جيبي بطاقات ملونة وأستخدم صافرة',
+                    '3. قراراتي تحسم الأهداف والأخطاء وركلات الجزاء'
+                ]
+            },
+            // أكلات
+            {
+                cat: 'أكلة شهيرة',
+                ans: 'الكبسة',
+                clues: [
+                    '1. طبق رئيسي لا يكاد يخلو منه أي بيت أو عزيمة في الخليج',
+                    '2. أُحضّر بالأرز طويل الحبة والبهارات الصحيحة مثل الهيل والقرفة',
+                    '3. أُقدّم غالباً مع الدجاج أو اللحم وسلطة الدقوس الحارة'
+                ]
+            },
+            {
+                cat: 'أكلة شهيرة',
+                ans: 'البيتزا',
+                clues: [
+                    '1. أصل هذه الأكلة يعود إلى مدينة نابولي الإيطالية',
+                    '2. تُخبز على شكل دائري وتُقطّع إلى مثلثات متساوية',
+                    '3. مكوناتي الأساسية العجين وصلصة الطماطم وجبنة الموزاريلا'
+                ]
+            },
+            {
+                cat: 'أكلة شهيرة',
+                ans: 'الشاورما',
+                clues: [
+                    '1. أُطهى عمودياً أمام مصدر حرارة يدور ببطء طوال اليوم',
+                    '2. أُقطّع إلى شرائح رقيقة وأُلف داخل خبز الصاج أو العربي',
+                    '3. أُقدّم عادة مع الثومية والمخلل والبطاطس المقلية'
+                ]
+            },
+            {
+                cat: 'أكلة شهيرة',
+                ans: 'الكنافة',
+                clues: [
+                    '1. حلوى شرقية ذهبية اللون تشتهر في المناسبات ورمضان',
+                    '2. تُصنع من خيوط عجين رفيعة وتُحشى بالجبن أو القشطة',
+                    '3. يُصب عليها القطر (الشيرة) وتُزيّن بالفستق الحلبي'
+                ]
+            },
+            {
+                cat: 'أكلة شهيرة',
+                ans: 'ورق العنب',
+                clues: [
+                    '1. أكلة تحتاج وقتاً وصبرًا طويلاً في اللف والتجهيز',
+                    '2. حشوتي تتكون من الأرز والبقدونس والطماطم وزيت الزيتون',
+                    '3. يتميز طعمي بالحموضة اللذيذة بفضل دبس الرمان والليمون'
+                ]
+            },
+            // هوايات
+            {
+                cat: 'هواية / نشاط',
+                ans: 'التخييم (الكشتة)',
+                clues: [
+                    '1. نشاط يزدهر كثيراً في فصل الشتاء والأجواء المعتدلة',
+                    '2. نبتعد فيه عن ضوضاء المدن إلى البر أو الجبال',
+                    '3. يشمل نصب الخيام وإشعال الحطب وتحضير الشاي على الجمر'
+                ]
+            },
+            {
+                cat: 'هواية / نشاط',
+                ans: 'صيد السمك',
+                clues: [
+                    '1. هواية تُعلّم الصبر والهدوء والتركيز الطويل',
+                    '2. تُمارس على الشواطئ أو القوارب في الصباح الباكر',
+                    '3. أستخدم فيها السنارة والطُعم لانتظار حركة الخيط في الماء'
+                ]
+            },
+            {
+                cat: 'هواية / نشاط',
+                ans: 'التصوير الفوتوغرافي',
+                clues: [
+                    '1. هواية تعتمد على اختيار الزاوية المناسبة وتوزيع الإضاءة',
+                    '2. تساعدنا على توثيق اللحظات الجميلة والطبيعة والسفر',
+                    '3. أستخدم فيها الكاميرا والعدسات لالتقاط الصور'
+                ]
+            },
+            {
+                cat: 'هواية / نشاط',
+                ans: 'الخط العربي',
+                clues: [
+                    '1. فن بصري عريق يجمع بين جمال الحرف ودقة الهندسة',
+                    '2. من أشهر أنواعه: الرقعة، النسخ، الثلث، والديواني',
+                    '3. أستخدم فيه القلم المشطوف والحبر الأسود على الورق'
+                ]
+            },
+            // شخصيات مشهورة
+            {
+                cat: 'شخصية عالمية',
+                ans: 'كريستيانو رونالدو',
+                clues: [
+                    '1. لاعب كرة قدم أوروبي حقق الكرة الذهبية 5 مرات',
+                    '2. لعب لأندية سبورتينغ لشبونة ومانشستر يونايتد وريال مدريد',
+                    '3. قائد منتخب البرتغال ونجم نادي النصر السعودي'
+                ]
+            },
+            {
+                cat: 'شخصية تاريخية',
+                ans: 'ابن بطوطة',
+                clues: [
+                    '1. رحالة ومؤرخ مسلم وُلد في مدينة طنجة بالمغرب',
+                    '2. استمرت رحلاته قرابة 30 عاماً زار فيها معظم العالم القديم',
+                    '3. لُقّب بأمير الرحالين المسلمين'
+                ]
+            },
+            {
+                cat: 'شخصية عالمية',
+                ans: 'ليونيل ميسي',
+                clues: [
+                    '1. لاعب كرة قدم من أمريكا الجنوبية حقق كأس العالم 2022',
+                    '2. قضى معظم مسيرته الكروية في نادي برشلونة الإسباني',
+                    '3. قائد منتخب الأرجنتين وصاحب الرقم 10'
+                ]
+            },
+            {
+                cat: 'شخصية تاريخية',
+                ans: 'عباس بن فرناس',
+                clues: [
+                    '1. عالم ومخترع أندلسي برع في الفلك والكيمياء',
+                    '2. صمم ساعة مائية وقبة سماوية في قرطبة',
+                    '3. اشتهر بأول محاولة طيران في التاريخ باستخدام أجنحة من الريش'
+                ]
+            },
+            {
+                cat: 'شخصية كرتونية',
+                ans: 'سبونج بوب',
+                clues: [
+                    '1. شخصية كرتونية تعيش في قاع الهامور داخل ثمرة أناناس',
+                    '2. يعمل طباخاً في مطعم مقرمشات سلطع',
+                    '3. إسفنجة بحرية صفراء ترتدي بنطالاً مربعاً'
+                ]
+            }
+        ];
+        const getNextWho = createDeck(whoAmIBank);
+        let currentWho = null, whoClueCount = 0;
+
+        function nextWhoAmI() {
+            currentWho = getNextWho();
+            whoClueCount = 1;
+            document.getElementById('whoCatBadge').textContent = `التصنيف: ${currentWho.cat}`;
+            document.getElementById('whoAnsBanner').textContent = '';
+            renderWhoClues();
+        }
+        function revealNextWhoClue() {
+            if (!currentWho) return;
+            if (whoClueCount < currentWho.clues.length) {
+                whoClueCount++;
+                playTone('click');
+                renderWhoClues();
+            }
+        }
+        function renderWhoClues() {
+            const list = document.getElementById('whoCluesList');
+            list.innerHTML = currentWho.clues.slice(0, whoClueCount).map(c => `<div class="clue-item">${c}</div>`).join('');
+        }
+        function revealWhoAns() {
+            if (!currentWho) return;
+            playTone('win');
+            document.getElementById('whoAnsBanner').textContent = `الإجابة هي: ${currentWho.ans}`;
+        }
+    </script>
+</body>
+</html>
+
+
